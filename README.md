@@ -108,6 +108,10 @@ docs/
   DEMO_SCRIPT.md   walkthrough used for the project demo video
 ```
 
+## Project documentation
+
+Full project documentation (PDF): [docs/HandsMen_Threads_Documentation.pdf](docs/HandsMen_Threads_Documentation.pdf)
+
 ## Demo
 
 - Demo video: https://youtu.be/XXxUvtPqHtA
