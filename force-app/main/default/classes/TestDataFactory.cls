@@ -31,8 +31,8 @@ public class TestDataFactory {
         return orders;
     }
 
-    public static Schema.User getPlatformUser() {
+    public static SObject getPlatformUser() {
         // Existing user on the Platform 1 profile (e.g. Kol Mikaelson)
-        return [SELECT Id FROM User WHERE Profile.Name = 'Platform 1' AND IsActive = true LIMIT 1];
+        return Database.query('SELECT Id FROM User WHERE Profile.Name = \'Platform 1\' AND IsActive = true LIMIT 1');
     }
 }
