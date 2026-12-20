@@ -100,4 +100,4 @@ docs/
 
 ## Demo
 
-- Demo video: _add your link here_
+- Demo video: https://youtu.be/XXxUvtPqHtA
