@@ -31,15 +31,8 @@ public class TestDataFactory {
         return orders;
     }
 
-    public static Schema.User createPlatformUser() {
-        Profile p = [SELECT Id FROM Profile WHERE Name = 'Platform 1' LIMIT 1];
-        String unique = String.valueOf(Crypto.getRandomInteger()).replace('-', '');
-        Schema.User u = new Schema.User(FirstName = 'Test', LastName = 'Platform',
-                          Email = 'tplat@gmail.com', Username = 'tplat' + unique + '@handsmen-test.com',
-                          ProfileId = p.Id, TimeZoneSidKey = 'Asia/Kolkata', LocaleSidKey = 'en_IN',
-                          EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'en_US');
-        u.put('Alias', 'tplat');
-        insert u;
-        return u;
+    public static Schema.User getPlatformUser() {
+        // Existing user on the Platform 1 profile (e.g. Kol Mikaelson)
+        return [SELECT Id FROM User WHERE Profile.Name = 'Platform 1' AND IsActive = true LIMIT 1];
     }
 }
