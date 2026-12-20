@@ -114,4 +114,4 @@ Full project documentation (PDF): [docs/HandsMen_Threads_Documentation.pdf](docs
 
 ## Demo
 
-- Demo video: https://youtu.be/XXxUvtPqHtA
+- Demo video: https://youtu.be/PIq_iIyQ-cU
