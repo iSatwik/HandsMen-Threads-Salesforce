@@ -31,10 +31,10 @@ public class TestDataFactory {
         return orders;
     }
 
-    public static User createPlatformUser() {
+    public static Schema.User createPlatformUser() {
         Profile p = [SELECT Id FROM Profile WHERE Name = 'Platform 1' LIMIT 1];
         String unique = String.valueOf(Crypto.getRandomInteger()).replace('-', '');
-        User u = new User(FirstName = 'Test', LastName = 'Platform',
+        Schema.User u = new Schema.User(FirstName = 'Test', LastName = 'Platform',
                           Email = 'tplat@gmail.com', Username = 'tplat' + unique + '@handsmen-test.com',
                           ProfileId = p.Id, TimeZoneSidKey = 'Asia/Kolkata', LocaleSidKey = 'en_IN',
                           EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'en_US');

@@ -74,7 +74,7 @@ private class HandsMenThreadsTest {
     // Security: a Platform 1 user (read-only on Customer, no Order access) cannot create orders
     @isTest
     static void platformUserCannotCreateOrders() {
-        User u = TestDataFactory.createPlatformUser();
+        Schema.User u = TestDataFactory.createPlatformUser();
         System.runAs(u) {
             System.assertEquals(false, Schema.sObjectType.HandsMen_Order__c.isCreateable(),
                                 'Platform 1 profile has no create access on orders');
