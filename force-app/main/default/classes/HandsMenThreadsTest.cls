@@ -109,6 +109,7 @@ private class HandsMenThreadsTest {
         insert o;
         System.assertEquals(1, CustomerOrderController.getCustomers().size());
         System.assertEquals(1, CustomerOrderController.getOrders(customer().Id).size());
+        System.assertNotEquals(null, CustomerOrderController.getCustomerInfo(customer().Id).loyalty);
         CustomerOrderController.confirmOrder(o.Id);
         System.assertEquals('Confirmed', [SELECT Status__c FROM HandsMen_Order__c WHERE Id = :o.Id].Status__c);
         try {

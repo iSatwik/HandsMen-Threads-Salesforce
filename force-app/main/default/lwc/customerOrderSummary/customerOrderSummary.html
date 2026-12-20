@@ -1,0 +1,66 @@
+<template>
+    <lightning-card title="Customer Order Center" icon-name="standard:orders">
+        <div class="slds-p-horizontal_medium">
+            <lightning-combobox
+                name="customer"
+                label="Select a customer"
+                placeholder="Choose a HandsMen customer"
+                value={customerId}
+                options={customerOptions}
+                onchange={handleCustomerChange}>
+            </lightning-combobox>
+        </div>
+
+        <!-- Loading state -->
+        <template lwc:if={isLoading}>
+            <div class="slds-p-around_large slds-is-relative spinner-holder">
+                <lightning-spinner alternative-text="Loading orders" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template lwc:if={errorMessage}>
+            <div class="slds-m-around_medium slds-notify slds-notify_alert slds-alert_error" role="alert">
+                {errorMessage}
+            </div>
+        </template>
+
+        <template lwc:if={customerInfo}>
+            <div class="slds-grid slds-gutters slds-p-around_medium summary">
+                <div class="slds-col">
+                    <p class="label">Customer</p>
+                    <p class="value">{customerInfo.name}</p>
+                </div>
+                <div class="slds-col">
+                    <p class="label">Loyalty status</p>
+                    <span class={loyaltyClass}>{customerInfo.loyalty}</span>
+                </div>
+                <div class="slds-col">
+                    <p class="label">Total purchases</p>
+                    <p class="value">
+                        <lightning-formatted-number value={customerInfo.totalPurchases} format-style="currency" currency-code="INR"></lightning-formatted-number>
+                    </p>
+                </div>
+            </div>
+        </template>
+
+        <!-- Data -->
+        <template lwc:if={hasOrders}>
+            <lightning-datatable
+                key-field="id"
+                data={orders}
+                columns={columns}
+                hide-checkbox-column
+                onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </template>
+
+        <!-- Empty state -->
+        <template lwc:if={showEmpty}>
+            <div class="slds-p-around_large slds-text-align_center empty">
+                <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
+                <p class="slds-m-top_small">No orders yet for this customer.</p>
+            </div>
+        </template>
+    </lightning-card>
+</template>
