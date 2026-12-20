@@ -8,7 +8,7 @@
  */
 public with sharing class InventoryBatchJob implements Database.Batchable<SObject>, Schedulable {
     public static final Integer LOW_STOCK = 5;
-    public static final Integer RESTOCK_QTY = 50;
+    public static final Integer RESTOCK_QTY = HandsMenSettings.get().restockQuantity; // from HandsMen_Setting__mdt
 
     public Database.QueryLocator start(Database.BatchableContext bc) {
         return Database.getQueryLocator(

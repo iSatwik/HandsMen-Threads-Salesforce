@@ -7,6 +7,9 @@
  */
 public with sharing class OrderTriggerHandler {
 
+    // Recursion guard: confirmed orders already processed in this transaction
+    @TestVisible private static Set<Id> processedConfirmed = new Set<Id>();
+
     // SkillWallet "Create Apex Class": quantity rules per order status (called from OrderTrigger)
     public static void validateOrderQuantity(List<HandsMen_Order__c> orderList) {
         for (HandsMen_Order__c order : orderList) {
@@ -57,8 +60,9 @@ public with sharing class OrderTriggerHandler {
         List<HandsMen_Order__c> newlyConfirmed = new List<HandsMen_Order__c>();
         for (HandsMen_Order__c o : orders) {
             Boolean wasConfirmed = oldMap != null && oldMap.get(o.Id).Status__c == 'Confirmed';
-            if (o.Status__c == 'Confirmed' && !wasConfirmed) {
+            if (o.Status__c == 'Confirmed' && !wasConfirmed && !processedConfirmed.contains(o.Id)) {
                 newlyConfirmed.add(o);
+                processedConfirmed.add(o.Id);
             }
         }
         if (newlyConfirmed.isEmpty()) return;

@@ -1,17 +1,23 @@
 /**
- * HandsMen Threads - Loyalty Status Update (same rules as the Loyalty Status Update Flow)
- * Gold   : total purchases > 1000
- * Bronze : total purchases < 500
- * Silver : everything in between
+ * HandsMen Threads - Loyalty Status Update.
+ * Uses the loyalty tier classes (Gold > 1000, Bronze < 500, otherwise Silver;
+ * thresholds come from HandsMen_Setting__mdt).
  */
 public with sharing class LoyaltyService {
-    public static final Decimal GOLD_ABOVE = 1000;
-    public static final Decimal BRONZE_BELOW = 500;
+
+    private static List<ILoyaltyTier> tiers;
+
+    private static List<ILoyaltyTier> getTiers() {
+        if (tiers == null) {
+            tiers = new List<ILoyaltyTier>{ new GoldTier(), new BronzeTier(), new SilverTier() };
+        }
+        return tiers;
+    }
 
     public static String statusFor(Decimal totalPurchases) {
-        Decimal t = totalPurchases == null ? 0 : totalPurchases;
-        if (t > GOLD_ABOVE) return 'Gold';
-        if (t < BRONZE_BELOW) return 'Bronze';
+        for (ILoyaltyTier tier : getTiers()) {
+            if (tier.qualifies(totalPurchases)) return tier.getName();
+        }
         return 'Silver';
     }
 
