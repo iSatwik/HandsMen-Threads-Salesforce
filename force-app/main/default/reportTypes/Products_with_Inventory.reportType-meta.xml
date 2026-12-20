@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>HandsMen_Product__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>HandsMen products with their inventory records</description>
+    <join>
+        <outerJoin>false</outerJoin>
+        <relationship>Inventories__r</relationship>
+    </join>
+    <label>Products with Inventory</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>HandsMen_Product__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Price__c</field><table>HandsMen_Product__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>SKU__c</field><table>HandsMen_Product__c</table></columns>
+        <masterLabel>HandsMen Product</masterLabel>
+    </sections>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>HandsMen_Product__c.Inventories__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Stock_Quantity__c</field><table>HandsMen_Product__c.Inventories__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Stock_Status__c</field><table>HandsMen_Product__c.Inventories__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Warehouse__c</field><table>HandsMen_Product__c.Inventories__r</table></columns>
+        <masterLabel>Inventories</masterLabel>
+    </sections>
+</ReportType>

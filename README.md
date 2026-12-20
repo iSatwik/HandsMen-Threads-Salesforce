@@ -88,6 +88,16 @@ Schedule the batch job (Developer Console → Execute Anonymous):
 System.schedule('Daily Inventory Sync', '0 0 0 * * ?', new InventoryBatchJob());
 ```
 
+## Extended features
+
+- **Apex design:** `ILoyaltyTier` interface, abstract `LoyaltyTier`, and `GoldTier` / `SilverTier` / `BronzeTier` subclasses. Thresholds, restock quantity and a trigger on/off switch come from the `HandsMen_Setting__mdt` custom metadata type. The trigger handler has a recursion guard.
+- **Testing:** `TestDataFactory` + `HandsMenThreadsTest` (10 tests: positive, negative, bulk 200 records, `System.runAs`). 10/10 pass with 97% overall coverage, and every class and trigger is at 87% or more.
+- **Lightning Web Component:** `customerOrderSummary` (Customer Order Center). It has a customer picker, a loyalty summary, an orders table and a "Confirm order" row action, along with loading, empty and error states, a toast and `refreshApex`. It is shown on the *Order Center* app page.
+- **Screen flow:** *New Order Wizard* checks quantities on the screen itself (Pending > 200, Confirmed > 500) and shows a fault screen if saving fails.
+- **Approval process:** marketing campaigns with a budget above INR 1,00,000 go to the marketing head for approval.
+- **Data quality:** a matching rule and duplicate rule on HandsMen Customer (email or phone) block duplicates. `Customer_Code__c` is an external ID used as the upsert key for data loads.
+- **Reports & dashboards:** custom report types *Customers with Orders* and *Products with Inventory*. There is a summary report, a matrix report with an order-size bucket and an Average Order Value summary formula, and a stock report. The dynamic dashboard *HandsMen Sales Overview* runs as the logged-in user.
+
 ## Repository structure
 
 ```

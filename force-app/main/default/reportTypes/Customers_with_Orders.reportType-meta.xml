@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>HandsMen_Customer__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>HandsMen customers and their orders (customers with or without orders)</description>
+    <join>
+        <outerJoin>true</outerJoin>
+        <relationship>HandsMen_Orders__r</relationship>
+    </join>
+    <label>Customers with Orders</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>HandsMen_Customer__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Loyalty_Status__c</field><table>HandsMen_Customer__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Total_Purchases__c</field><table>HandsMen_Customer__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Email__c</field><table>HandsMen_Customer__c</table></columns>
+        <masterLabel>HandsMen Customer</masterLabel>
+    </sections>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>HandsMen_Customer__c.HandsMen_Orders__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Status__c</field><table>HandsMen_Customer__c.HandsMen_Orders__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Quantity__c</field><table>HandsMen_Customer__c.HandsMen_Orders__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Total_Amount__c</field><table>HandsMen_Customer__c.HandsMen_Orders__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Product_Name__c</field><table>HandsMen_Customer__c.HandsMen_Orders__r</table></columns>
+        <masterLabel>HandsMen Orders</masterLabel>
+    </sections>
+</ReportType>
